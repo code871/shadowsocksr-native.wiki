@@ -27,7 +27,7 @@
 
 与`前向代理`不同，`前向代理`作为 `客户端` 的代理，将从互联网上获取的资源返回给一个或多个的 `客户端`，`服务端`（如Web服务器）只知道代理的 `IP` 地址而不知道 `客户端` 的 `IP` 地址；而 `反向代理` 是作为 `服务端`（如Web服务器）的代理使用，而不是`客户端`。`客户端` 借由 `前向代理` 可以间接访问很多不同 `互联网`服务器（集群）的资源，而 `反向代理` 是供很多 `客户端` 都通过它间接访问不同 `后端服务器` 上的资源，而不需要知道这些 `后端服务器` 的存在，而以为所有资源都来自于这个 `反向代理` `服务器`。
 
-![bbbbb](https://user-images.githubusercontent.com/30760636/62233827-f4fe9900-b3fb-11e9-93bc-84c909697677.png)
+![bbbbb](https://raw.githubusercontent.com/wiki/code871/pic/62233827-f4fe9900-b3fb-11e9-93bc-84c909697677.png)
 
 举个例子，某用户访问 `http://www.example.com/readme` ，但是 `www.example.com` 上并不存在 `readme` 页面，它是偷偷从另外一台服务器上取回来，然后作为自己的内容返回给用户。但是用户并不知情这个过程。对用户来说，就像是直接从 `www.example.com` 获取 `readme` 页面一样。这里所提到的 `www.example.com` 这个域名对应的 web `服务器` 就设置了 `反向代理` 功能。
 
@@ -37,7 +37,7 @@
 
 SSR over TLS (简称 `SSRoT`) 就是直接利用了 `反向代理`, 在现代 web 服务器( 比如 [nginx](https://nginx.org/), [caddy](https://caddyserver.com/), [apache](https://httpd.apache.org/) 等)上, 添加一条设置, 当 `SSR` 客户端向 web `服务器` 以特定 `URL` 请求资源时, web `服务器` 将这个请求直接转发到 `SSR` 服务器, `SSR` 服务器再将这条请求以约定算法解包后发送到 `目标网站`. 见下图.
 
-![Untitled](https://user-images.githubusercontent.com/30760636/62233812-eca65e00-b3fb-11e9-861c-141c5a9eafec.png)
+![Untitled](https://raw.githubusercontent.com/wiki/code871/pic/62233812-eca65e00-b3fb-11e9-861c-141c5a9eafec.png)
 
 我们的目的是为了避开 `GFW` 的审查，当然不能明晃晃地使用 `HTTP` 明文传输，必须使用 `HTTPS` 协议进行加密通讯, 我们此前的努力就是伪装成正规的 `HTTPS` 协议等, 这次我们不装了, 就使用堂堂正正的 `HTTPS` 协议, 与真正的带域名 和 网站数字安全证书的 web 服务器网站通讯, 这样, 你 `GFW` 没办法了吧?
 

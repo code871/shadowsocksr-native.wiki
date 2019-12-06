@@ -201,7 +201,7 @@ service cron start
 
 使用如下命令安装 SSR 服务器.
 ```
-wget --no-check-certificate https://raw.githubusercontent.com/ShadowsocksR-Live/shadowsocksr-native/master/install/ssrn-install.sh
+wget --no-check-certificate https://raw.githubusercontent.com/code871/shadowsocksr-native/master/install/ssrn-install.sh
 chmod +x ssrn-install.sh
 ./ssrn-install.sh 2>&1 | tee ssr-n.log
 
